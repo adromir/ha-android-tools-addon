@@ -25,6 +25,14 @@ if ! id -u "${SSH_USER}" >/dev/null 2>&1; then
 fi
 chown "${SSH_USER}:${SSH_USER}" "${STORAGE_PATH}" || true
 
+# Allow SSH user to run adb/fastboot with USB hardware permissions even for hotplugged devices
+cat > /etc/sudoers.d/android_tools <<EOF
+Defaults:${SSH_USER} env_keep += "HOME ANDROID_TOOLS_STORAGE"
+${SSH_USER} ALL=(root) NOPASSWD: /usr/bin/adb, /usr/bin/fastboot
+EOF
+chmod 0440 /etc/sudoers.d/android_tools
+chmod -R a+rw /dev/bus/usb 2>/dev/null || true
+
 # Persist SSH host keys across add-on updates/restarts
 if [[ ! -f /data/ssh/ssh_host_ed25519_key ]]; then
     ssh-keygen -t ed25519 -f /data/ssh/ssh_host_ed25519_key -N "" >/dev/null

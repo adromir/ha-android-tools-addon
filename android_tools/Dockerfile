@@ -7,6 +7,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     adb \
     fastboot \
     openssh-server \
+    sudo \
     curl \
     wget \
     unzip \
@@ -19,7 +20,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY rootfs/ /
 
-RUN chmod a+x /run.sh
+RUN chmod a+x /run.sh /usr/local/bin/adb /usr/local/bin/fastboot
 
 EXPOSE 2222 8099
 

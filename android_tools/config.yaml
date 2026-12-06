@@ -1,5 +1,5 @@
 name: "Android & Shield Tools"
-version: "1.0.2"
+version: "1.0.3"
 slug: "android_tools"
 image: "ghcr.io/adromir/{arch}-addon-android-tools"
 description: "ADB, Fastboot, SFTP (WinSCP) and Ingress Web UI for managing Nvidia Shield and Android devices from Home Assistant"
