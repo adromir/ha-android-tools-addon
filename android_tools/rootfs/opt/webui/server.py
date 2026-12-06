@@ -264,16 +264,28 @@ async def handle_terminal(request: web.Request) -> web.Response:
     return web.json_response(res)
 
 
+@web.middleware
+async def normalize_ingress_path(request: web.Request, handler: Any) -> web.StreamResponse:
+    """Collapse duplicate slashes (e.g. // from Ingress) before routing."""
+    raw_path = request.rel_url.path
+    if "//" in raw_path:
+        collapsed = re.sub(r"/+", "/", raw_path)
+        request = request.clone(rel_url=request.rel_url.with_path(collapsed))
+        return await request.app._handle(request)
+    return await handler(request)
+
+
 def create_app(
     storage_path: Path | None = None,
     runner: Any = None,
 ) -> web.Application:
     """Create and configure the aiohttp web application."""
-    app = web.Application()
+    app = web.Application(middlewares=[normalize_ingress_path])
     app["storage_path"] = storage_path or STORAGE_PATH
     app["run_subprocess"] = runner or run_subprocess
 
     app.router.add_get("/", handle_index)
+    app.router.add_get("/index.html", handle_index)
     app.router.add_get("/api/status", handle_status)
     app.router.add_post("/api/adb/connect", handle_adb_connect)
     app.router.add_post("/api/device/action", handle_device_action)

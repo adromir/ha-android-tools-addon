@@ -111,6 +111,12 @@ class TestWebUiEndpoints(unittest.IsolatedAsyncioTestCase):
                 resp = await client.get("/")
                 self.assertEqual(resp.status, 200)
 
+                resp_double = await client.get("//")
+                self.assertEqual(resp_double.status, 200)
+
+                resp_index = await client.get("/index.html")
+                self.assertEqual(resp_index.status, 200)
+
                 status = await (await client.get("/api/status")).json()
                 self.assertEqual(status["adb_devices"][0]["serial"], "SHIELD1")
                 self.assertEqual(status["fastboot_devices"][0]["state"], "fastboot")
