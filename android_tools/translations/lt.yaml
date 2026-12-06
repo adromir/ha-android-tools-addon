@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP vartotojo vardas
+    description: Vartotojo vardas, naudojamas WinSCP / SFTP ir SSH ryšiams.
+  ssh_password:
+    name: SSH / SFTP slaptažodis
+    description: Slaptažodis prisijungimui prie SFTP/SSH. Palikite tuščią, jei naudojate
+      tik SSH raktus.
+  ssh_authorized_keys:
+    name: SSH įgaliotieji raktai
+    description: Neprivalomas OpenSSH viešųjų raktų, leidžiamų prisijungti be slaptažodžio,
+      WinSCP / SSH, sąrašas.
+  storage_path:
+    name: Nuolatinis saugojimo kelias
+    description: Vietinis katalogas konteinerio viduje, skirtas ROM, atkūrimo vaizdams
+      ir naudingosioms apkrovoms (numatytasis /share/android).
+  adb_tcp_targets:
+    name: ADB TCP/IP tikslai
+    description: Pasirenkamas IP:PORT taikinių sąrašas (pvz., 192.168.1.50:5555),
+      kad būtų galima automatiškai prisijungti per ADB paleidžiant.
+network:
+  2222/tcp: SSH / SFTP prievadas („WinSCP“)

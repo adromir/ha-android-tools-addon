@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP användarnamn
+    description: Användarnamn används för WinSCP / SFTP och SSH-anslutningar.
+  ssh_password:
+    name: SSH/SFTP-lösenord
+    description: Lösenord för SFTP/SSH-inloggning. Lämna tomt om du endast använder
+      SSH-nycklar.
+  ssh_authorized_keys:
+    name: SSH auktoriserade nycklar
+    description: Valfri lista över offentliga OpenSSH-nycklar tillåtna för lösenordslös
+      WinSCP/SSH-inloggning.
+  storage_path:
+    name: Beständig lagringsväg
+    description: Lokal katalog inuti behållaren för ROM, återställningsbilder och
+      nyttolaster (standard /share/android).
+  adb_tcp_targets:
+    name: ADB TCP/IP-mål
+    description: Valfri lista över IP:PORT-mål (t.ex. 192.168.1.50:5555) för att ansluta
+      automatiskt via ADB vid start.
+network:
+  2222/tcp: SSH/SFTP-port (WinSCP)

@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP felhasználónév
+    description: WinSCP / SFTP és SSH kapcsolatokhoz használt felhasználónév.
+  ssh_password:
+    name: SSH / SFTP jelszó
+    description: Jelszó az SFTP/SSH bejelentkezéshez. Ha csak SSH-kulcsokat használ,
+      hagyja üresen.
+  ssh_authorized_keys:
+    name: SSH hitelesített kulcsok
+    description: A jelszó nélküli WinSCP/SSH bejelentkezéshez engedélyezett OpenSSH
+      nyilvános kulcsok opcionális listája.
+  storage_path:
+    name: Állandó tárolási útvonal
+    description: Helyi könyvtár a tárolóban a ROM-ok, helyreállítási képek és hasznos
+      adatok számára (alapértelmezett /share/android).
+  adb_tcp_targets:
+    name: ADB TCP/IP-célok
+    description: Az IP:PORT-célok opcionális listája (pl. 192.168.1.50:5555) az ADB-n
+      keresztüli automatikus csatlakozáshoz indításkor.
+network:
+  2222/tcp: SSH / SFTP port (WinSCP)

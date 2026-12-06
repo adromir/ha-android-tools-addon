@@ -1,0 +1,18 @@
+configuration:
+  ssh_username:
+    name: SSH/SFTP 使用者名稱
+    description: 用於 WinSCP / SFTP 和 SSH 連線的使用者名稱。
+  ssh_password:
+    name: SSH/SFTP 密碼
+    description: SFTP/SSH 登入密碼。如果僅使用 SSH 金鑰，則保留為空。
+  ssh_authorized_keys:
+    name: SSH 授權金鑰
+    description: 允許無密碼 WinSCP/SSH 登入的可選 OpenSSH 公鑰清單。
+  storage_path:
+    name: 持久性儲存路徑
+    description: 容器內用於 ROM、恢復映像和有效負載的本機目錄（預設為 /share/android）。
+  adb_tcp_targets:
+    name: ADB TCP/IP 目標
+    description: IP:PORT 目標的可選清單（例如 192.168.1.50:5555）在啟動時會透過 ADB 自動連線。
+network:
+  2222/tcp: SSH / SFTP 連接埠 (WinSCP)

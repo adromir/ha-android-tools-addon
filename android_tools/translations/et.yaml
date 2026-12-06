@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP kasutajanimi
+    description: WinSCP / SFTP ja SSH ühenduste jaoks kasutatav kasutajanimi.
+  ssh_password:
+    name: SSH / SFTP parool
+    description: Parool SFTP/SSH sisselogimiseks. Kui kasutate ainult SSH-klahve,
+      jätke see tühjaks.
+  ssh_authorized_keys:
+    name: SSH volitatud võtmed
+    description: Paroolita WinSCP/SSH sisselogimiseks lubatud OpenSSH avalike võtmete
+      valikuline loend.
+  storage_path:
+    name: Püsiv salvestustee
+    description: Kohalik kataloog konteineris ROM-ide, taastekujutiste ja kasulike
+      koormuste jaoks (vaikimisi /share/android).
+  adb_tcp_targets:
+    name: ADB TCP/IP sihtmärgid
+    description: Valikuline IP:PORT-sihtmärkide loend (nt 192.168.1.50:5555), et luua
+      käivitamisel automaatselt ADB kaudu ühendus.
+network:
+  2222/tcp: SSH / SFTP port (WinSCP)

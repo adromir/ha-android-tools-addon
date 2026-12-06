@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH/SFTP ব্যবহারকারীর নাম
+    description: WinSCP/SFTP এবং SSH সংযোগের জন্য ব্যবহৃত ব্যবহারকারীর নাম।
+  ssh_password:
+    name: SSH/SFTP পাসওয়ার্ড
+    description: SFTP/SSH লগইনের জন্য পাসওয়ার্ড। শুধুমাত্র SSH কী ব্যবহার করলে খালি
+      রাখুন।
+  ssh_authorized_keys:
+    name: SSH অনুমোদিত কী
+    description: পাসওয়ার্ডহীন WinSCP/SSH লগইনের জন্য অনুমোদিত OpenSSH পাবলিক কীগুলির
+      ঐচ্ছিক তালিকা।
+  storage_path:
+    name: ক্রমাগত স্টোরেজ পাথ
+    description: রম, রিকভারি ইমেজ এবং পেলোড (ডিফল্ট /শেয়ার/অ্যান্ড্রয়েড) এর জন্য
+      কন্টেইনারের ভিতরে স্থানীয় ডিরেক্টরি।
+  adb_tcp_targets:
+    name: ADB TCP/IP টার্গেট
+    description: 'IP এর ঐচ্ছিক তালিকা: PORT লক্ষ্য (যেমন 192.168.1.50:5555) স্টার্টআপে
+      ADB এর মাধ্যমে স্বয়ংক্রিয়ভাবে সংযোগ করতে।'
+network:
+  2222/tcp: SSH / SFTP পোর্ট (WinSCP)

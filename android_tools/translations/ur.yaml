@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP صارف نام
+    description: WinSCP/SFTP اور SSH کنکشنز کے لیے استعمال ہونے والا صارف نام۔
+  ssh_password:
+    name: SSH/SFTP پاس ورڈ
+    description: SFTP/SSH لاگ ان کے لیے پاس ورڈ۔ خالی چھوڑ دیں اگر صرف SSH کیز استعمال
+      کریں۔
+  ssh_authorized_keys:
+    name: SSH مجاز کلیدیں۔
+    description: OpenSSH پبلک کیز کی اختیاری فہرست بغیر پاس ورڈ کے WinSCP/SSH لاگ
+      ان کے لیے اجازت دی گئی ہے۔
+  storage_path:
+    name: مستقل اسٹوریج کا راستہ
+    description: ROMs، ریکوری امیجز، اور پے لوڈز کے لیے کنٹینر کے اندر مقامی ڈائرکٹری
+      (ڈیفالٹ /شیئر/اینڈرائیڈ)۔
+  adb_tcp_targets:
+    name: ADB TCP/IP اہداف
+    description: 'IP کی اختیاری فہرست: PORT اہداف (جیسے 192.168.1.50:5555) شروع ہونے
+      پر ADB کے ذریعے خود بخود جڑنے کے لیے۔'
+network:
+  2222/tcp: SSH / SFTP پورٹ (WinSCP)

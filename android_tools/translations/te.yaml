@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP వినియోగదారు పేరు
+    description: WinSCP / SFTP మరియు SSH కనెక్షన్‌ల కోసం వినియోగదారు పేరు ఉపయోగించబడింది.
+  ssh_password:
+    name: SSH / SFTP పాస్‌వర్డ్
+    description: SFTP/SSH లాగిన్ కోసం పాస్‌వర్డ్. SSH కీలను మాత్రమే ఉపయోగిస్తుంటే
+      ఖాళీగా ఉంచండి.
+  ssh_authorized_keys:
+    name: SSH అధీకృత కీలు
+    description: పాస్‌వర్డ్ లేని WinSCP/SSH లాగిన్ కోసం అనుమతించబడిన OpenSSH పబ్లిక్
+      కీల ఐచ్ఛిక జాబితా.
+  storage_path:
+    name: నిరంతర నిల్వ మార్గం
+    description: ROMలు, పునరుద్ధరణ చిత్రాలు మరియు పేలోడ్‌ల కోసం కంటైనర్ లోపల స్థానిక
+      డైరెక్టరీ (డిఫాల్ట్ /షేర్/ఆండ్రాయిడ్).
+  adb_tcp_targets:
+    name: ADB TCP/IP లక్ష్యాలు
+    description: స్టార్టప్‌లో ADB ద్వారా ఆటోమేటిక్‌గా కనెక్ట్ కావడానికి IP:PORT లక్ష్యాల
+      ఐచ్ఛిక జాబితా (ఉదా. 192.168.1.50:5555).
+network:
+  2222/tcp: SSH / SFTP పోర్ట్ (WinSCP)

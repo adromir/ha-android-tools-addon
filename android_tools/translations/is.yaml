@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP notendanafn
+    description: Notandanafn notað fyrir WinSCP / SFTP og SSH tengingar.
+  ssh_password:
+    name: SSH / SFTP lykilorð
+    description: Lykilorð fyrir SFTP/SSH innskráningu. Skildu eftir tómt ef þú notar
+      eingöngu SSH lykla.
+  ssh_authorized_keys:
+    name: SSH viðurkenndir lyklar
+    description: Valfrjáls listi yfir OpenSSH opinbera lykla sem leyfður er fyrir
+      WinSCP/SSH innskráningu án lykilorðs.
+  storage_path:
+    name: Viðvarandi geymsluleið
+    description: Staðbundin skrá inni í ílátinu fyrir ROM, endurheimtarmyndir og hleðslu
+      (sjálfgefið /share/android).
+  adb_tcp_targets:
+    name: ADB TCP/IP markmið
+    description: Valfrjáls listi yfir IP:PORT markmið (t.d. 192.168.1.50:5555) til
+      að tengjast sjálfkrafa í gegnum ADB við ræsingu.
+network:
+  2222/tcp: SSH / SFTP tengi (WinSCP)

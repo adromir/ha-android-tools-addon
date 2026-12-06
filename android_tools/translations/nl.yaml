@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH/SFTP-gebruikersnaam
+    description: Gebruikersnaam gebruikt voor WinSCP/SFTP- en SSH-verbindingen.
+  ssh_password:
+    name: SSH/SFTP-wachtwoord
+    description: Wachtwoord voor SFTP/SSH-aanmelding. Laat leeg als u alleen SSH-sleutels
+      gebruikt.
+  ssh_authorized_keys:
+    name: SSH-geautoriseerde sleutels
+    description: Optionele lijst met openbare OpenSSH-sleutels die zijn toegestaan
+      ​​voor wachtwoordloze WinSCP/SSH-aanmelding.
+  storage_path:
+    name: Permanent opslagpad
+    description: Lokale map in de container voor ROM's, herstelimages en payloads
+      (standaard /share/android).
+  adb_tcp_targets:
+    name: ADB TCP/IP-doelen
+    description: Optionele lijst met IP:PORT-doelen (bijvoorbeeld 192.168.1.50:5555)
+      om automatisch verbinding te maken via ADB bij het opstarten.
+network:
+  2222/tcp: SSH/SFTP-poort (WinSCP)

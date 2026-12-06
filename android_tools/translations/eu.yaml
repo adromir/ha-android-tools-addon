@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP erabiltzaile-izena
+    description: WinSCP / SFTP eta SSH konexioetarako erabiltzen den erabiltzaile-izena.
+  ssh_password:
+    name: SSH / SFTP pasahitza
+    description: SFTP/SSH saioa hasteko pasahitza. Utzi hutsik SSH gakoak soilik erabiltzen
+      badituzu.
+  ssh_authorized_keys:
+    name: SSH baimendutako gakoak
+    description: Pasahitzik gabeko WinSCP/SSH saioa hasteko baimendutako OpenSSH gako
+      publikoen aukerako zerrenda.
+  storage_path:
+    name: Biltegiratze-bide iraunkorra
+    description: ROMak, berreskuratzeko irudiak eta karga-kargak edukiontzi barruan
+      dagoen tokiko direktorioa (lehenetsia / share/android).
+  adb_tcp_targets:
+    name: ADB TCP/IP helburuak
+    description: IP:PORT helburuen aukerako zerrenda (adibidez, 192.168.1.50:5555)
+      ADB bidez automatikoki konektatzeko abiaraztean.
+network:
+  2222/tcp: SSH / SFTP ataka (WinSCP)

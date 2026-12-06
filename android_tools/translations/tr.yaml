@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH/SFTP Kullanıcı Adı
+    description: WinSCP/SFTP ve SSH bağlantıları için kullanılan kullanıcı adı.
+  ssh_password:
+    name: SSH/SFTP Şifresi
+    description: SFTP/SSH oturum açma şifresi. Yalnızca SSH anahtarlarını kullanıyorsanız
+      boş bırakın.
+  ssh_authorized_keys:
+    name: SSH Yetkili Anahtarları
+    description: Parolasız WinSCP/SSH oturum açma işlemi için izin verilen OpenSSH
+      ortak anahtarlarının isteğe bağlı listesi.
+  storage_path:
+    name: Kalıcı Depolama Yolu
+    description: ROM'lar, kurtarma görüntüleri ve yükler için kapsayıcının içindeki
+      yerel dizin (varsayılan /share/android).
+  adb_tcp_targets:
+    name: ADB TCP/IP Hedefleri
+    description: Başlangıçta ADB aracılığıyla otomatik olarak bağlanmak için isteğe
+      bağlı IP:PORT hedefleri listesi (örn. 192.168.1.50:5555).
+network:
+  2222/tcp: SSH / SFTP Bağlantı Noktası (WinSCP)

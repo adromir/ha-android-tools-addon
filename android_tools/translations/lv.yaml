@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH/SFTP lietotājvārds
+    description: Lietotājvārds, ko izmanto WinSCP / SFTP un SSH savienojumiem.
+  ssh_password:
+    name: SSH/SFTP parole
+    description: Parole SFTP/SSH pieteikšanās. Atstājiet tukšu, ja izmantojat tikai
+      SSH atslēgas.
+  ssh_authorized_keys:
+    name: SSH autorizētās atslēgas
+    description: Neobligāts to OpenSSH publisko atslēgu saraksts, kuras ir atļautas
+      WinSCP/SSH pieteikšanās bezparolei.
+  storage_path:
+    name: Pastāvīgs krātuves ceļš
+    description: Vietējais direktorijs konteinerā ROM, atkopšanas attēliem un lietderīgajām
+      slodzēm (noklusējums /share/android).
+  adb_tcp_targets:
+    name: ADB TCP/IP mērķi
+    description: Izvēles saraksts ar IP:PORT mērķiem (piemēram, 192.168.1.50:5555),
+      lai palaišanas laikā automātiski izveidotu savienojumu, izmantojot ADB.
+network:
+  2222/tcp: SSH/SFTP ports (WinSCP)

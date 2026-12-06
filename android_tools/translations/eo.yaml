@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: Uzantnomo SSH / SFTP
+    description: Uzantnomo uzata por WinSCP / SFTP kaj SSH-konektoj.
+  ssh_password:
+    name: SSH / SFTP Pasvorto
+    description: Pasvorto por SFTP/SSH-ensaluto. Lasu malplena se vi uzas SSH-ŝlosilojn
+      nur.
+  ssh_authorized_keys:
+    name: SSH Rajtigitaj Ŝlosiloj
+    description: Laŭvola listo de publikaj ŝlosiloj OpenSSH permesitaj por senpasvora
+      ensaluto WinSCP/SSH.
+  storage_path:
+    name: Konstanta Stoka Vojo
+    description: Loka dosierujo ene de la ujo por ROMoj, reakiraj bildoj kaj utilaj
+      ŝarĝoj (defaŭlte /share/android).
+  adb_tcp_targets:
+    name: ADB TCP/IP Celoj
+    description: Laŭvola listo de IP:PORT-celoj (ekz. 192.168.1.50:5555) por konekti
+      aŭtomate per ADB ĉe ekfunkciigo.
+network:
+  2222/tcp: SSH/SFTP Haveno (WinSCP)

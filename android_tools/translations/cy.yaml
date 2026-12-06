@@ -1,0 +1,23 @@
+configuration:
+  ssh_username:
+    name: Enw Defnyddiwr SSH / SFTP
+    description: Enw defnyddiwr a ddefnyddir ar gyfer cysylltiadau WinSCP / SFTP a
+      SSH.
+  ssh_password:
+    name: Cyfrinair SSH / SFTP
+    description: Cyfrinair ar gyfer mewngofnodi SFTP/SSH. Gadewch yn wag os ydych
+      chi'n defnyddio allweddi SSH yn unig.
+  ssh_authorized_keys:
+    name: Allweddi Awdurdodedig SSH
+    description: Rhestr ddewisol o allweddi cyhoeddus OpenSSH a ganiateir ar gyfer
+      mewngofnodi WinSCP/SSH heb gyfrinair.
+  storage_path:
+    name: Llwybr Storio Parhaus
+    description: Cyfeiriadur lleol y tu mewn i'r cynhwysydd ar gyfer ROMs, delweddau
+      adfer, a llwythi tâl (rhannu / diofyn / android).
+  adb_tcp_targets:
+    name: Targedau ADB TCP/IP
+    description: Rhestr ddewisol o dargedau IP:PORT (e.e. 192.168.1.50:5555) i gysylltu'n
+      awtomatig trwy ADB wrth gychwyn.
+network:
+  2222/tcp: Porthladd SSH / SFTP (WinSCP)

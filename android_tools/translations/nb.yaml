@@ -1,0 +1,21 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP-brukernavn
+    description: Brukernavn brukt for WinSCP / SFTP og SSH-tilkoblinger.
+  ssh_password:
+    name: SSH / SFTP-passord
+    description: Passord for SFTP/SSH-pålogging. La stå tomt hvis du bare bruker SSH-nøkler.
+  ssh_authorized_keys:
+    name: SSH-autoriserte nøkler
+    description: Valgfri liste over offentlige OpenSSH-nøkler tillatt for passordløs
+      WinSCP/SSH-pålogging.
+  storage_path:
+    name: Vedvarende lagringsbane
+    description: Lokal katalog inne i beholderen for ROM-er, gjenopprettingsbilder
+      og nyttelast (standard /share/android).
+  adb_tcp_targets:
+    name: ADB TCP/IP-mål
+    description: Valgfri liste over IP:PORT-mål (f.eks. 192.168.1.50:5555) for å koble
+      til automatisk via ADB ved oppstart.
+network:
+  2222/tcp: SSH / SFTP-port (WinSCP)

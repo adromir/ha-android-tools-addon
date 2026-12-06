@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: Nume de utilizator SSH / SFTP
+    description: Nume de utilizator folosit pentru conexiunile WinSCP / SFTP și SSH.
+  ssh_password:
+    name: Parola SSH / SFTP
+    description: Parola pentru autentificare SFTP/SSH. Lăsați gol dacă utilizați numai
+      chei SSH.
+  ssh_authorized_keys:
+    name: Chei autorizate SSH
+    description: Lista opțională de chei publice OpenSSH permise pentru autentificare
+      WinSCP/SSH fără parolă.
+  storage_path:
+    name: Cale de stocare persistentă
+    description: Director local din interiorul containerului pentru ROM-uri, imagini
+      de recuperare și încărcături utile (implicit /share/android).
+  adb_tcp_targets:
+    name: Ținte ADB TCP/IP
+    description: Lista opțională de ținte IP:PORT (de exemplu, 192.168.1.50:5555)
+      pentru a se conecta automat prin ADB la pornire.
+network:
+  2222/tcp: Port SSH / SFTP (WinSCP)

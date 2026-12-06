@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP பயனர்பெயர்
+    description: WinSCP / SFTP மற்றும் SSH இணைப்புகளுக்குப் பயன்படுத்தப்படும் பயனர்பெயர்.
+  ssh_password:
+    name: SSH / SFTP கடவுச்சொல்
+    description: SFTP/SSH உள்நுழைவுக்கான கடவுச்சொல். SSH விசைகளை மட்டும் பயன்படுத்தினால்
+      காலியாக விடவும்.
+  ssh_authorized_keys:
+    name: SSH அங்கீகரிக்கப்பட்ட விசைகள்
+    description: கடவுச்சொல் இல்லாத WinSCP/SSH உள்நுழைவுக்கு அனுமதிக்கப்படும் OpenSSH
+      பொது விசைகளின் விருப்ப பட்டியல்.
+  storage_path:
+    name: நிலையான சேமிப்பு பாதை
+    description: ROMகள், மீட்புப் படங்கள் மற்றும் பேலோடுகளுக்கான கொள்கலனுக்குள் உள்ள
+      உள்ளூர் அடைவு (இயல்புநிலை /பகிர்/ஆண்ட்ராய்டு).
+  adb_tcp_targets:
+    name: ADB TCP/IP இலக்குகள்
+    description: தொடக்கத்தில் ADB வழியாக தானாக இணைக்க IP:PORT இலக்குகளின் விருப்பப்
+      பட்டியல் (எ.கா. 192.168.1.50:5555).
+network:
+  2222/tcp: SSH / SFTP போர்ட் (WinSCP)

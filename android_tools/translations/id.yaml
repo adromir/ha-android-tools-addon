@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: Nama Pengguna SSH / SFTP
+    description: Nama pengguna yang digunakan untuk koneksi WinSCP / SFTP dan SSH.
+  ssh_password:
+    name: Kata Sandi SSH / SFTP
+    description: Kata sandi untuk login SFTP/SSH. Biarkan kosong jika menggunakan
+      kunci SSH saja.
+  ssh_authorized_keys:
+    name: Kunci Resmi SSH
+    description: Daftar opsional kunci publik OpenSSH diperbolehkan untuk login WinSCP/SSH
+      tanpa kata sandi.
+  storage_path:
+    name: Jalur Penyimpanan Persisten
+    description: Direktori lokal di dalam wadah untuk ROM, gambar pemulihan, dan muatan
+      (default /share/android).
+  adb_tcp_targets:
+    name: Target TCP/IP ADB
+    description: Daftar opsional target IP:PORT (misalnya 192.168.1.50:5555) untuk
+      terhubung secara otomatis melalui ADB saat startup.
+network:
+  2222/tcp: Pelabuhan SSH / SFTP (WinSCP)

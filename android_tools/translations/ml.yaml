@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP ഉപയോക്തൃനാമം
+    description: WinSCP / SFTP, SSH കണക്ഷനുകൾക്കായി ഉപയോഗിക്കുന്ന ഉപയോക്തൃനാമം.
+  ssh_password:
+    name: SSH / SFTP പാസ്‌വേഡ്
+    description: SFTP/SSH ലോഗിൻ ചെയ്യുന്നതിനുള്ള പാസ്‌വേഡ്. SSH കീകൾ മാത്രം ഉപയോഗിക്കുകയാണെങ്കിൽ
+      ശൂന്യമായി വിടുക.
+  ssh_authorized_keys:
+    name: SSH അംഗീകൃത കീകൾ
+    description: പാസ്‌വേഡ് ഇല്ലാത്ത WinSCP/SSH ലോഗിൻ അനുവദിക്കുന്ന OpenSSH പൊതു കീകളുടെ
+      ഓപ്ഷണൽ ലിസ്റ്റ്.
+  storage_path:
+    name: സ്ഥിരമായ സംഭരണ ​​പാത
+    description: റോമുകൾ, റിക്കവറി ഇമേജുകൾ, പേലോഡുകൾ (ഡിഫോൾട്ട് /ഷെയർ/ആൻഡ്രോയിഡ്) എന്നിവയ്‌ക്കായുള്ള
+      കണ്ടെയ്‌നറിനുള്ളിലെ ലോക്കൽ ഡയറക്‌ടറി.
+  adb_tcp_targets:
+    name: ADB TCP/IP ടാർഗെറ്റുകൾ
+    description: സ്റ്റാർട്ടപ്പിൽ എഡിബി വഴി യാന്ത്രികമായി കണക്റ്റുചെയ്യുന്നതിന് IP:PORT
+      ടാർഗെറ്റുകളുടെ ഓപ്ഷണൽ ലിസ്റ്റ് (ഉദാ. 192.168.1.50:5555).
+network:
+  2222/tcp: SSH / SFTP പോർട്ട് (WinSCP)

@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH/SFTP-käyttäjänimi
+    description: Käyttäjätunnus, jota käytetään WinSCP / SFTP- ja SSH-yhteyksissä.
+  ssh_password:
+    name: SSH/SFTP-salasana
+    description: Salasana SFTP/SSH-kirjautumista varten. Jätä tyhjäksi, jos käytät
+      vain SSH-avaimia.
+  ssh_authorized_keys:
+    name: Valtuutetut SSH-avaimet
+    description: Valinnainen luettelo OpenSSH:n julkisista avaimista, jotka sallitaan
+      salasanattomaan WinSCP/SSH-kirjautumiseen.
+  storage_path:
+    name: Pysyvä tallennuspolku
+    description: Säilön sisällä oleva paikallinen hakemisto ROM-levyille, palautuskuville
+      ja hyötykuormille (oletus /share/android).
+  adb_tcp_targets:
+    name: ADB TCP/IP-kohteet
+    description: Valinnainen luettelo IP:PORT-kohteista (esim. 192.168.1.50:5555),
+      joka yhdistetään automaattisesti ADB:n kautta käynnistyksen yhteydessä.
+network:
+  2222/tcp: SSH/SFTP-portti (WinSCP)

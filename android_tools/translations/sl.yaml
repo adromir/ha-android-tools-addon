@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: Uporabniško ime SSH / SFTP
+    description: Uporabniško ime za povezave WinSCP/SFTP in SSH.
+  ssh_password:
+    name: Geslo SSH/SFTP
+    description: Geslo za prijavo SFTP/SSH. Pustite prazno, če uporabljate samo ključe
+      SSH.
+  ssh_authorized_keys:
+    name: Pooblaščeni ključi SSH
+    description: Izbirni seznam javnih ključev OpenSSH, dovoljenih za prijavo WinSCP/SSH
+      brez gesla.
+  storage_path:
+    name: Pot obstojnega shranjevanja
+    description: Lokalni imenik znotraj vsebnika za ROM-e, obnovitvene slike in koristne
+      obremenitve (privzeto /share/android).
+  adb_tcp_targets:
+    name: Cilji ADB TCP/IP
+    description: Izbirni seznam ciljev IP:PORT (npr. 192.168.1.50:5555) za samodejno
+      povezavo prek ADB ob zagonu.
+network:
+  2222/tcp: Vrata SSH/SFTP (WinSCP)

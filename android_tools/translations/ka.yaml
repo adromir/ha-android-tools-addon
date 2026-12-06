@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP მომხმარებლის სახელი
+    description: მომხმარებლის სახელი გამოიყენება WinSCP / SFTP და SSH კავშირებისთვის.
+  ssh_password:
+    name: SSH / SFTP პაროლი
+    description: პაროლი SFTP/SSH შესვლისთვის. დატოვეთ ცარიელი, თუ იყენებთ მხოლოდ SSH
+      კლავიშებს.
+  ssh_authorized_keys:
+    name: SSH ავტორიზებული გასაღებები
+    description: OpenSSH საჯარო გასაღებების არჩევითი სია, რომელიც დაშვებულია პაროლის
+      გარეშე WinSCP/SSH შესვლისთვის.
+  storage_path:
+    name: მუდმივი შენახვის გზა
+    description: ლოკალური დირექტორია კონტეინერში ROM-ების, აღდგენის სურათებისა და
+      დატვირთვისთვის (ნაგულისხმევი /share/android).
+  adb_tcp_targets:
+    name: ADB TCP/IP მიზნები
+    description: IP:PORT სამიზნეების არასავალდებულო სია (მაგ. 192.168.1.50:5555) გაშვებისას
+      ADB-ის მეშვეობით ავტომატურად დასაკავშირებლად.
+network:
+  2222/tcp: SSH / SFTP პორტი (WinSCP)

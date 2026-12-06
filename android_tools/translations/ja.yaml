@@ -1,0 +1,18 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP ユーザー名
+    description: WinSCP / SFTP および SSH 接続に使用されるユーザー名。
+  ssh_password:
+    name: SSH/SFTPパスワード
+    description: SFTP/SSH ログイン用のパスワード。 SSH キーのみを使用する場合は、空のままにします。
+  ssh_authorized_keys:
+    name: SSH認証キー
+    description: パスワードなしの WinSCP/SSH ログインに許可される OpenSSH 公開キーのオプションのリスト。
+  storage_path:
+    name: Persistent Storage Path
+    description: ROM、リカバリイメージ、ペイロード用のコンテナ内のローカルディレクトリ (デフォルトは /share/android)。
+  adb_tcp_targets:
+    name: ADB TCP/IP ターゲット
+    description: '起動時に ADB 経由で自動的に接続する IP:PORT ターゲットのオプションのリスト (例: 192.168.1.50:5555)。'
+network:
+  2222/tcp: SSH / SFTP ポート (WinSCP)

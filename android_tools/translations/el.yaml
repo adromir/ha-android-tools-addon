@@ -1,0 +1,23 @@
+configuration:
+  ssh_username:
+    name: Όνομα χρήστη SSH / SFTP
+    description: Όνομα χρήστη που χρησιμοποιείται για συνδέσεις WinSCP / SFTP και
+      SSH.
+  ssh_password:
+    name: Κωδικός πρόσβασης SSH / SFTP
+    description: Κωδικός πρόσβασης για σύνδεση SFTP/SSH. Αφήστε κενό εάν χρησιμοποιείτε
+      μόνο κλειδιά SSH.
+  ssh_authorized_keys:
+    name: Εξουσιοδοτημένα κλειδιά SSH
+    description: Προαιρετική λίστα δημόσιων κλειδιών OpenSSH που επιτρέπονται για
+      σύνδεση WinSCP/SSH χωρίς κωδικό πρόσβασης.
+  storage_path:
+    name: Μόνιμη διαδρομή αποθήκευσης
+    description: Τοπικός κατάλογος μέσα στο κοντέινερ για ROM, εικόνες ανάκτησης και
+      ωφέλιμα φορτία (προεπιλογή /share/android).
+  adb_tcp_targets:
+    name: Στόχοι ADB TCP/IP
+    description: Προαιρετική λίστα στόχων IP:PORT (π.χ. 192.168.1.50:5555) για αυτόματη
+      σύνδεση μέσω ADB κατά την εκκίνηση.
+network:
+  2222/tcp: Θύρα SSH / SFTP (WinSCP)

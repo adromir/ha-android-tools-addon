@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP Benotzernumm
+    description: Benotzernumm benotzt fir WinSCP / SFTP an SSH Verbindungen.
+  ssh_password:
+    name: SSH / SFTP Passwuert
+    description: Passwuert fir SFTP / SSH Login. Loosst eidel wann Dir nëmmen SSH
+      Schlësselen benotzt.
+  ssh_authorized_keys:
+    name: SSH autoriséiert Schlësselen
+    description: Optional Lëscht vun OpenSSH ëffentleche Schlësselen erlaabt fir Passwuertlos
+      WinSCP / SSH Login.
+  storage_path:
+    name: Persistent Späichere Wee
+    description: Lokal Verzeechnes am Container fir ROMs, Erhuelungsbiller a Notzlaascht
+      (Standard / share / Android).
+  adb_tcp_targets:
+    name: ADB TCP/IP Ziler
+    description: 'Optional Lëscht vun IP: PORT Ziler (zB 192.168.1.50:5555) fir automatesch
+      iwwer ADB beim Startup ze verbannen.'
+network:
+  2222/tcp: SSH / SFTP Port (WinSCP)

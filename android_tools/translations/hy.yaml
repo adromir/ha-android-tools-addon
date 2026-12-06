@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: SSH / SFTP օգտվողի անուն
+    description: 'Օգտվողի անունը օգտագործվում է WinSCP / SFTP և SSH միացումների համար:'
+  ssh_password:
+    name: SSH / SFTP գաղտնաբառ
+    description: 'Գաղտնաբառ SFTP/SSH մուտքի համար: Դատարկ թողեք, եթե օգտագործում եք
+      միայն SSH ստեղները:'
+  ssh_authorized_keys:
+    name: SSH լիազորված բանալիներ
+    description: 'Անգաղտնաբառ WinSCP/SSH մուտք գործելու համար թույլատրված OpenSSH
+      հանրային բանալիների կամընտիր ցանկ:'
+  storage_path:
+    name: Մշտական ​​պահպանման ուղի
+    description: 'Տեղական գրացուցակ կոնտեյների ներսում ROM-ների, վերականգնման պատկերների
+      և օգտակար բեռների համար (կանխադրված /share/android):'
+  adb_tcp_targets:
+    name: ԱԶԲ TCP/IP թիրախներ
+    description: 'IP:PORT թիրախների կամընտիր ցանկ (օրինակ՝ 192.168.1.50:5555)՝ գործարկման
+      պահին ADB-ի միջոցով ավտոմատ միանալու համար:'
+network:
+  2222/tcp: SSH / SFTP պորտ (WinSCP)

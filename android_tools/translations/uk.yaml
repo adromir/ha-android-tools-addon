@@ -1,0 +1,23 @@
+configuration:
+  ssh_username:
+    name: Ім'я користувача SSH / SFTP
+    description: Ім’я користувача, яке використовується для підключень WinSCP / SFTP
+      і SSH.
+  ssh_password:
+    name: Пароль SSH / SFTP
+    description: Пароль для входу в систему SFTP/SSH. Залиште порожнім, якщо використовуєте
+      лише ключі SSH.
+  ssh_authorized_keys:
+    name: Авторизовані ключі SSH
+    description: Додатковий список відкритих ключів OpenSSH, дозволених для входу
+      в WinSCP/SSH без пароля.
+  storage_path:
+    name: Шлях постійного зберігання
+    description: Локальний каталог усередині контейнера для ПЗУ, образів відновлення
+      та корисних даних (за замовчуванням /share/android).
+  adb_tcp_targets:
+    name: Цілі ADB TCP/IP
+    description: Додатковий список цілей IP:PORT (наприклад, 192.168.1.50:5555) для
+      автоматичного підключення через ADB під час запуску.
+network:
+  2222/tcp: Порт SSH / SFTP (WinSCP)

@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: Ainm Úsáideora SSH / SFTP
+    description: Ainm úsáideora a úsáidtear le haghaidh naisc WinSCP / SFTP agus SSH.
+  ssh_password:
+    name: Pasfhocal SSH / SFTP
+    description: Pasfhocal le haghaidh logáil isteach SFTP/SSH. Fág folamh má úsáideann
+      tú eochracha SSH amháin.
+  ssh_authorized_keys:
+    name: Eochracha Údaraithe SSH
+    description: Liosta roghnach d’eochracha poiblí OpenSSH ceadaithe do logáil isteach
+      WinSCP/SSH gan pasfhocal.
+  storage_path:
+    name: Conair Stórála Seasmhach
+    description: Eolaire áitiúil taobh istigh den choimeádán le haghaidh ROManna,
+      íomhánna athshlánaithe, agus ualaí pála (réamhshocraithe / scair / android).
+  adb_tcp_targets:
+    name: Spriocanna ADB TCP/IP
+    description: Liosta roghnach de spriocanna IP:PORT (m.sh. 192.168.1.50:5555) le
+      nascadh go huathoibríoch trí ADB ar am tosaithe.
+network:
+  2222/tcp: Port SSH / SFTP (WinSCP)

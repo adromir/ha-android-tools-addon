@@ -1,0 +1,22 @@
+configuration:
+  ssh_username:
+    name: Имя пользователя SSH/SFTP
+    description: Имя пользователя, используемое для соединений WinSCP/SFTP и SSH.
+  ssh_password:
+    name: Пароль SSH/SFTP
+    description: Пароль для входа по SFTP/SSH. Оставьте пустым, если используете только
+      ключи SSH.
+  ssh_authorized_keys:
+    name: Авторизованные ключи SSH
+    description: Необязательный список открытых ключей OpenSSH, разрешенных для входа
+      в WinSCP/SSH без пароля.
+  storage_path:
+    name: Постоянный путь хранения
+    description: Локальный каталог внутри контейнера для ПЗУ, образов восстановления
+      и полезных данных (по умолчанию /share/android).
+  adb_tcp_targets:
+    name: Цели АБР по TCP/IP
+    description: Необязательный список целей IP:PORT (например, 192.168.1.50:5555)
+      для автоматического подключения через ADB при запуске.
+network:
+  2222/tcp: Порт SSH/SFTP (WinSCP)
