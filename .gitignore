@@ -1,0 +1,7 @@
+MEMORY.md
+PROJECT_CONTEXT.md
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db

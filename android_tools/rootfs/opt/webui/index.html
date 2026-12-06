@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Android &amp; Shield Tools</title>
+  <style>
+    :root {
+      --bg: #11161d;
+      --card: #1a222d;
+      --border: #2a3545;
+      --text: #e6edf3;
+      --muted: #8b98a9;
+      --accent: #3ddc84;
+      --accent-dark: #2bb368;
+      --info: #4da3ff;
+      --danger: #f85149;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .badge {
+      background: #222e3d;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card.wide { grid-column: 1 / -1; }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    input, select {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      flex: 1;
+      min-width: 140px;
+    }
+    button {
+      background: var(--accent);
+      color: #09130d;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-dark); }
+    button.secondary {
+      background: #263242;
+      color: var(--text);
+    }
+    button.secondary:hover { background: #314054; }
+    button.danger {
+      background: #3d1d22;
+      color: #ff8a84;
+    }
+    button.danger:hover { background: #56252b; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    pre {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      overflow-x: auto;
+      max-height: 280px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .empty { color: var(--muted); font-size: 0.88rem; padding: 6px 0; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">
+      <span>Android &amp; Nvidia Shield Tools</span>
+      <span class="badge" id="storageBadge">/share/android</span>
+    </div>
+    <button onclick="refreshAll()">Refresh Status</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>ADB Devices</h2>
+      <div class="row">
+        <input id="adbTarget" placeholder="192.168.1.50:5555" />
+        <button onclick="adbConnect('connect')">Connect TCP</button>
+        <button class="secondary" onclick="adbConnect('disconnect')">Disconnect</button>
+      </div>
+      <div id="adbDevices"><div class="empty">Loading...</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Fastboot Devices &amp; USB Bus</h2>
+      <div id="fastbootDevices"><div class="empty">Loading...</div></div>
+      <h2 style="margin-top: 14px;">USB Devices (lsusb)</h2>
+      <pre id="usbOutput">Loading...</pre>
+    </div>
+
+    <div class="card wide">
+      <h2>
+        <span>Persistent Storage (ROMs, TWRP &amp; Payloads)</span>
+      </h2>
+      <div class="row">
+        <input id="dlUrl" placeholder="https://example.com/lineage-shield.zip" />
+        <input id="dlName" placeholder="Optional filename (e.g. recovery.img)" style="max-width: 260px;" />
+        <button onclick="downloadFile()">Download via wget</button>
+      </div>
+      <div id="filesList"><div class="empty">Loading...</div></div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>Logcat</span>
+        <button class="secondary" onclick="loadLogcat()">Fetch Last 150 Lines</button>
+      </h2>
+      <pre id="logcatOutput">Click "Fetch Last 150 Lines" to read device logs.</pre>
+    </div>
+
+    <div class="card">
+      <h2>Web Terminal (cwd: storage path)</h2>
+      <div class="row">
+        <input id="termCmd" placeholder="adb shell getprop ro.product.model" onkeydown="if(event.key==='Enter') runTerminal()" />
+        <button onclick="runTerminal()">Run</button>
+      </div>
+      <pre id="termOutput">Ready.</pre>
+    </div>
+  </div>
+
+  <script>
+    async function api(path, options = {}) {
+      const res = await fetch(`./api/${path}`, {
+        headers: { "Content-Type": "application/json" },
+        ...options,
+      });
+      return res.json();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      const units = ["KB", "MB", "GB"];
+      let val = bytes / 1024;
+      let idx = 0;
+      while (val >= 1024 && idx < units.length - 1) {
+        val /= 1024;
+        idx++;
+      }
+      return `${val.toFixed(1)} ${units[idx]}`;
+    }
+
+    async function refreshStatus() {
+      const data = await api("status");
+      document.getElementById("storageBadge").textContent = data.storage_path || "/share/android";
+      document.getElementById("usbOutput").textContent = data.usb_raw || "No USB devices reported.";
+
+      const adbEl = document.getElementById("adbDevices");
+      if (!data.adb_devices || data.adb_devices.length === 0) {
+        adbEl.innerHTML = '<div class="empty">No ADB devices connected.</div>';
+      } else {
+        adbEl.innerHTML = `<table>
+          <thead><tr><th>Serial</th><th>State</th><th>Actions</th></tr></thead>
+          <tbody>${data.adb_devices.map(d => `
+            <tr>
+              <td><code>${escapeHtml(d.serial)}</code><br><small style="color:var(--muted)">${escapeHtml(d.details || "")}</small></td>
+              <td>${escapeHtml(d.state)}</td>
+              <td class="actions">
+                <button class="secondary" onclick="deviceAction('adb','${escapeHtml(d.serial)}','reboot')">Reboot</button>
+                <button class="secondary" onclick="deviceAction('adb','${escapeHtml(d.serial)}','reboot-bootloader')">Bootloader</button>
+                <button class="secondary" onclick="deviceAction('adb','${escapeHtml(d.serial)}','reboot-recovery')">Recovery</button>
+              </td>
+            </tr>`).join("")}
+          </tbody></table>`;
+      }
+
+      const fbEl = document.getElementById("fastbootDevices");
+      if (!data.fastboot_devices || data.fastboot_devices.length === 0) {
+        fbEl.innerHTML = '<div class="empty">No Fastboot devices connected.</div>';
+      } else {
+        fbEl.innerHTML = `<table>
+          <thead><tr><th>Serial</th><th>Mode</th><th>Actions</th></tr></thead>
+          <tbody>${data.fastboot_devices.map(d => `
+            <tr>
+              <td><code>${escapeHtml(d.serial)}</code></td>
+              <td>${escapeHtml(d.state)}</td>
+              <td class="actions">
+                <button class="secondary" onclick="deviceAction('fastboot','${escapeHtml(d.serial)}','getvar-all')">getvar all</button>
+                <button class="secondary" onclick="deviceAction('fastboot','${escapeHtml(d.serial)}','reboot')">Reboot</button>
+              </td>
+            </tr>`).join("")}
+          </tbody></table>`;
+      }
+    }
+
+    async function refreshFiles() {
+      const data = await api("files");
+      const el = document.getElementById("filesList");
+      if (!data.files || data.files.length === 0) {
+        el.innerHTML = '<div class="empty">Storage directory is empty. Upload files via WinSCP or download via wget above.</div>';
+        return;
+      }
+      el.innerHTML = `<table>
+        <thead><tr><th>Name</th><th>Size</th><th>Actions</th></tr></thead>
+        <tbody>${data.files.map(f => `
+          <tr>
+            <td><code>${escapeHtml(f.name)}</code></td>
+            <td>${f.is_dir ? "DIR" : formatBytes(f.size)}</td>
+            <td>
+              ${f.is_dir ? "" : `<button class="danger" onclick="deleteFile('${escapeHtml(f.name)}')">Delete</button>`}
+            </td>
+          </tr>`).join("")}
+        </tbody></table>`;
+    }
+
+    async function adbConnect(mode) {
+      const target = document.getElementById("adbTarget").value.trim();
+      if (!target) return;
+      const res = await api("adb/connect", {
+        method: "POST",
+        body: JSON.stringify({ target, mode }),
+      });
+      document.getElementById("termOutput").textContent = (res.stdout || "") + (res.stderr || "");
+      await refreshStatus();
+    }
+
+    async function deviceAction(tool, serial, action) {
+      const res = await api("device/action", {
+        method: "POST",
+        body: JSON.stringify({ tool, serial, action }),
+      });
+      document.getElementById("termOutput").textContent = (res.stdout || "") + (res.stderr || "") || "Action sent.";
+      setTimeout(refreshStatus, 1500);
+    }
+
+    async function downloadFile() {
+      const url = document.getElementById("dlUrl").value.trim();
+      const filename = document.getElementById("dlName").value.trim();
+      if (!url) return;
+      document.getElementById("termOutput").textContent = `Downloading ${url}...`;
+      const res = await api("files/download", {
+        method: "POST",
+        body: JSON.stringify({ url, filename }),
+      });
+      document.getElementById("termOutput").textContent = res.error || (res.returncode === 0 ? `Downloaded ${res.filename}` : res.stderr);
+      await refreshFiles();
+    }
+
+    async function deleteFile(name) {
+      await api(`files?name=${encodeURIComponent(name)}`, { method: "DELETE" });
+      await refreshFiles();
+    }
+
+    async function loadLogcat() {
+      const res = await api("logcat?lines=150");
+      document.getElementById("logcatOutput").textContent = res.stdout || res.stderr || "No output.";
+    }
+
+    async function runTerminal() {
+      const cmd = document.getElementById("termCmd").value.trim();
+      if (!cmd) return;
+      document.getElementById("termOutput").textContent = `$ ${cmd}\nRunning...`;
+      const res = await api("terminal", {
+        method: "POST",
+        body: JSON.stringify({ command: cmd }),
+      });
+      document.getElementById("termOutput").textContent = `$ ${cmd}\n${res.stdout || ""}${res.stderr || ""}`;
+      await refreshStatus();
+      await refreshFiles();
+    }
+
+    async function refreshAll() {
+      await Promise.all([refreshStatus(), refreshFiles()]);
+    }
+
+    refreshAll();
+  </script>
+</body>
+</html>
