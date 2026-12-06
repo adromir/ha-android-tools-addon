@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 if [[ "$(id -u)" -ne 0 ]]; then
-    exec sudo -E /usr/bin/fastboot "$@"
+    exec sudo HOME=/data /usr/bin/fastboot "$@"
 fi
 exec /usr/bin/fastboot "$@"

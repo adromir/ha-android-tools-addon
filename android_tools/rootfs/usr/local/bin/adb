@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 if [[ "$(id -u)" -ne 0 ]]; then
-    exec sudo -E /usr/bin/adb "$@"
+    exec sudo HOME=/data /usr/bin/adb "$@"
 fi
 exec /usr/bin/adb "$@"

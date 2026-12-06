@@ -28,7 +28,7 @@ chown "${SSH_USER}:${SSH_USER}" "${STORAGE_PATH}" || true
 # Allow SSH user to run adb/fastboot with USB hardware permissions even for hotplugged devices
 cat > /etc/sudoers.d/android_tools <<EOF
 Defaults:${SSH_USER} env_keep += "HOME ANDROID_TOOLS_STORAGE"
-${SSH_USER} ALL=(root) NOPASSWD: /usr/bin/adb, /usr/bin/fastboot
+${SSH_USER} ALL=(root) NOPASSWD:SETENV: /usr/bin/adb, /usr/bin/fastboot, /usr/local/bin/adb, /usr/local/bin/fastboot
 EOF
 chmod 0440 /etc/sudoers.d/android_tools
 chmod -R a+rw /dev/bus/usb 2>/dev/null || true
