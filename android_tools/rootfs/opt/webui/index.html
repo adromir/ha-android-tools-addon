@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,78 +16,62 @@
       --muted: #8b98a9;
       --accent: #3ddc84;
       --accent-dark: #2bb368;
-      --info: #4da3ff;
       --danger: #f85149;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px;
+      padding: 16px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      gap: 12px;
     }
-    .header {
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
     }
-    .title {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.35rem;
+      font-size: 1.15rem;
       font-weight: 700;
     }
     .badge {
       background: #222e3d;
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.8rem;
+      padding: 3px 10px;
+      font-size: 0.78rem;
       color: var(--muted);
       font-family: var(--mono);
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .card.wide { grid-column: 1 / -1; }
-    h2 {
-      margin: 0 0 12px;
-      font-size: 1rem;
-      font-weight: 600;
+    .quick-actions {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .row {
-      display: flex;
-      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      align-items: center;
+      gap: 8px;
     }
     input, select {
       background: #0d1117;
       border: 1px solid var(--border);
       border-radius: 8px;
       color: var(--text);
-      padding: 8px 10px;
-      font-size: 0.9rem;
-      flex: 1;
-      min-width: 140px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
     }
     button {
       background: var(--accent);
@@ -96,7 +80,7 @@
       border-radius: 8px;
       padding: 8px 12px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
     button:hover { background: var(--accent-dark); }
@@ -110,18 +94,94 @@
       color: #ff8a84;
     }
     button.danger:hover { background: #56252b; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 8px 6px;
+
+    .tabs {
+      display: flex;
+      gap: 6px;
       border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
     }
-    th { color: var(--muted); font-weight: 600; }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .tab-btn:hover {
+      background: #1a222d;
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--accent);
+      border-color: var(--border);
+    }
+    .status-line {
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #16202c;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--text);
+      display: none;
+      white-space: pre-wrap;
+    }
+    .status-line.visible { display: block; }
+
+    .tab-panel {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .tab-panel.active { display: flex; }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .panel-header h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .row input { flex: 1; min-width: 180px; }
+
+    #terminalContainer {
+      flex: 1;
+      min-height: 500px;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      overflow: hidden;
+    }
+    .tab-panel.fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      border-radius: 0;
+      padding: 12px;
+    }
     pre {
+      flex: 1;
+      min-height: 460px;
       background: #0d1117;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -129,106 +189,89 @@
       margin: 0;
       font-family: var(--mono);
       font-size: 0.82rem;
-      overflow-x: auto;
-      max-height: 280px;
+      overflow: auto;
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .empty { color: var(--muted); font-size: 0.88rem; padding: 6px 0; }
-    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .status-line {
-      margin-bottom: 12px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: #16202c;
-      border: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      color: var(--muted);
-      display: none;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
     }
-    .status-line.visible { display: block; }
-    #terminalContainer {
-      height: 440px;
-      background: #0d1117;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px;
-      overflow: hidden;
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
     }
-    .terminal-card.fullscreen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      border-radius: 0;
-      display: flex;
-      flex-direction: column;
-      padding: 12px;
-    }
-    .terminal-card.fullscreen #terminalContainer {
-      flex: 1;
-      height: auto;
-    }
+    th { color: var(--muted); font-weight: 600; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .empty { color: var(--muted); font-size: 0.9rem; padding: 8px 0; }
   </style>
 </head>
 <body>
-  <div class="header">
-    <div class="title">
-      <span>Android &amp; Nvidia Shield Tools</span>
+  <div class="topbar">
+    <div class="brand">
+      <span>Android &amp; Shield Tools</span>
       <span class="badge" id="storageBadge">/share/android</span>
     </div>
-    <button onclick="refreshAll()">Refresh Status</button>
+    <div class="quick-actions">
+      <select id="deviceSelect" title="Aktives Gerät">
+        <option value="">Auto (erstes Gerät)</option>
+      </select>
+      <button class="secondary" onclick="runDeviceAction('adb', 'reboot')">Reboot</button>
+      <button class="secondary" onclick="runDeviceAction('adb', 'reboot-bootloader')">Reboot Fastboot</button>
+      <button class="secondary" onclick="runDeviceAction('adb', 'reboot-recovery')">Reboot Recovery</button>
+      <button class="secondary" onclick="runDeviceAction('fastboot', 'reboot')">Fastboot Reboot</button>
+      <button onclick="refreshAll()">Refresh</button>
+    </div>
   </div>
 
-  <div class="grid">
-    <div class="card">
-      <h2>ADB Devices</h2>
-      <div class="row">
-        <input id="adbTarget" placeholder="192.168.1.50:5555" />
-        <button onclick="adbConnect('connect')">Connect TCP</button>
-        <button class="secondary" onclick="adbConnect('disconnect')">Disconnect</button>
+  <div id="statusLine" class="status-line"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="terminal" onclick="switchTab('terminal')">Terminal</button>
+    <button class="tab-btn" data-tab="logcat" onclick="switchTab('logcat')">Logcat</button>
+    <button class="tab-btn" data-tab="files" onclick="switchTab('files')">Dateiverwaltung</button>
+  </div>
+
+  <div id="tab-terminal" class="tab-panel active">
+    <div class="panel-header">
+      <h2>Interaktives Terminal (bash PTY)</h2>
+      <div class="actions">
+        <button class="secondary" onclick="connectTerminal()">Reconnect</button>
+        <button class="secondary" onclick="toggleFullscreen()">Fullscreen</button>
       </div>
-      <div id="adbDevices"><div class="empty">Loading...</div></div>
     </div>
+    <div id="terminalContainer"></div>
+  </div>
 
-    <div class="card">
-      <h2>Fastboot Devices &amp; USB Bus</h2>
-      <div id="fastbootDevices"><div class="empty">Loading...</div></div>
-      <h2 style="margin-top: 14px;">USB Devices (lsusb)</h2>
-      <pre id="usbOutput">Loading...</pre>
-    </div>
-
-    <div class="card wide">
-      <h2>
-        <span>Persistent Storage (ROMs, TWRP &amp; Payloads)</span>
-      </h2>
-      <div class="row">
-        <input id="dlUrl" placeholder="https://example.com/lineage-shield.zip" />
-        <input id="dlName" placeholder="Optional filename (e.g. recovery.img)" style="max-width: 260px;" />
-        <button onclick="downloadFile()">Download via wget</button>
+  <div id="tab-logcat" class="tab-panel">
+    <div class="panel-header">
+      <h2>ADB Logcat</h2>
+      <div class="actions">
+        <select id="logcatLines">
+          <option value="150" selected>150 Zeilen</option>
+          <option value="300">300 Zeilen</option>
+          <option value="500">500 Zeilen</option>
+        </select>
+        <button onclick="loadLogcat()">Logcat laden</button>
       </div>
-      <div id="filesList"><div class="empty">Loading...</div></div>
     </div>
+    <pre id="logcatOutput">Klicke auf "Logcat laden", um die aktuellen Geräte-Logs anzuzeigen.</pre>
+  </div>
 
-    <div class="card wide">
-      <h2>
-        <span>Logcat</span>
-        <button class="secondary" onclick="loadLogcat()">Fetch Last 150 Lines</button>
-      </h2>
-      <pre id="logcatOutput">Click "Fetch Last 150 Lines" to read device logs.</pre>
+  <div id="tab-files" class="tab-panel">
+    <div class="panel-header">
+      <h2>Dateiverwaltung (/share/android)</h2>
+      <button class="secondary" onclick="refreshFiles()">Liste aktualisieren</button>
     </div>
-
-    <div class="card wide terminal-card" id="terminalCard">
-      <h2>
-        <span>Interactive Terminal (bash PTY)</span>
-        <span class="actions">
-          <button class="secondary" onclick="connectTerminal()">Reconnect</button>
-          <button class="secondary" onclick="toggleFullscreen()">Fullscreen</button>
-        </span>
-      </h2>
-      <div id="statusLine" class="status-line"></div>
-      <div id="terminalContainer"></div>
+    <div class="row">
+      <input id="dlUrl" placeholder="https://example.com/lineage-shield.zip oder app.apk" />
+      <input id="dlName" placeholder="Optionaler Dateiname" style="max-width: 240px;" />
+      <button onclick="downloadFile()">Download (wget)</button>
     </div>
+    <div id="filesList"><div class="empty">Lade Dateien...</div></div>
   </div>
 
   <script>
@@ -260,105 +303,113 @@
       return `${val.toFixed(1)} ${units[idx]}`;
     }
 
-    async function refreshStatus() {
-      const data = await api("status");
-      document.getElementById("storageBadge").textContent = data.storage_path || "/share/android";
-      document.getElementById("usbOutput").textContent = data.usb_raw || "No USB devices reported.";
-
-      const adbEl = document.getElementById("adbDevices");
-      if (!data.adb_devices || data.adb_devices.length === 0) {
-        adbEl.innerHTML = '<div class="empty">No ADB devices connected.</div>';
-      } else {
-        adbEl.innerHTML = `<table>
-          <thead><tr><th>Serial</th><th>State</th><th>Actions</th></tr></thead>
-          <tbody>${data.adb_devices.map(d => `
-            <tr>
-              <td><code>${escapeHtml(d.serial)}</code><br><small style="color:var(--muted)">${escapeHtml(d.details || "")}</small></td>
-              <td>${escapeHtml(d.state)}</td>
-              <td class="actions">
-                <button class="secondary" onclick="deviceAction('adb','${escapeHtml(d.serial)}','reboot')">Reboot</button>
-                <button class="secondary" onclick="deviceAction('adb','${escapeHtml(d.serial)}','reboot-bootloader')">Bootloader</button>
-                <button class="secondary" onclick="deviceAction('adb','${escapeHtml(d.serial)}','reboot-recovery')">Recovery</button>
-              </td>
-            </tr>`).join("")}
-          </tbody></table>`;
-      }
-
-      const fbEl = document.getElementById("fastbootDevices");
-      if (!data.fastboot_devices || data.fastboot_devices.length === 0) {
-        fbEl.innerHTML = '<div class="empty">No Fastboot devices connected.</div>';
-      } else {
-        fbEl.innerHTML = `<table>
-          <thead><tr><th>Serial</th><th>Mode</th><th>Actions</th></tr></thead>
-          <tbody>${data.fastboot_devices.map(d => `
-            <tr>
-              <td><code>${escapeHtml(d.serial)}</code></td>
-              <td>${escapeHtml(d.state)}</td>
-              <td class="actions">
-                <button class="secondary" onclick="deviceAction('fastboot','${escapeHtml(d.serial)}','getvar-all')">getvar all</button>
-                <button class="secondary" onclick="deviceAction('fastboot','${escapeHtml(d.serial)}','reboot')">Reboot</button>
-              </td>
-            </tr>`).join("")}
-          </tbody></table>`;
-      }
-    }
-
-    async function refreshFiles() {
-      const data = await api("files");
-      const el = document.getElementById("filesList");
-      if (!data.files || data.files.length === 0) {
-        el.innerHTML = '<div class="empty">Storage directory is empty. Upload files via WinSCP or download via wget above.</div>';
-        return;
-      }
-      el.innerHTML = `<table>
-        <thead><tr><th>Name</th><th>Size</th><th>Actions</th></tr></thead>
-        <tbody>${data.files.map(f => `
-          <tr>
-            <td><code>${escapeHtml(f.name)}</code></td>
-            <td>${f.is_dir ? "DIR" : formatBytes(f.size)}</td>
-            <td>
-              ${f.is_dir ? "" : `<button class="danger" onclick="deleteFile('${escapeHtml(f.name)}')">Delete</button>`}
-            </td>
-          </tr>`).join("")}
-        </tbody></table>`;
-    }
-
     function setStatusLine(msg) {
       const el = document.getElementById("statusLine");
       el.textContent = msg;
       el.classList.toggle("visible", Boolean(msg));
     }
 
-    async function adbConnect(mode) {
-      const target = document.getElementById("adbTarget").value.trim();
-      if (!target) return;
-      const res = await api("adb/connect", {
-        method: "POST",
-        body: JSON.stringify({ target, mode }),
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
-      setStatusLine(((res.stdout || "") + (res.stderr || "")).trim());
-      await refreshStatus();
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+      });
+      if (tabName === "terminal") {
+        setTimeout(fitAndNotify, 40);
+      }
     }
 
-    async function deviceAction(tool, serial, action) {
+    function getSelectedSerial() {
+      return document.getElementById("deviceSelect").value;
+    }
+
+    async function refreshStatus() {
+      const data = await api("status");
+      document.getElementById("storageBadge").textContent = data.storage_path || "/share/android";
+
+      const select = document.getElementById("deviceSelect");
+      const previous = select.value;
+      const options = ['<option value="">Auto (erstes Gerät)</option>'];
+      (data.adb_devices || []).forEach((d) => {
+        options.push(`<option value="${escapeHtml(d.serial)}">ADB: ${escapeHtml(d.serial)} (${escapeHtml(d.state)})</option>`);
+      });
+      (data.fastboot_devices || []).forEach((d) => {
+        options.push(`<option value="${escapeHtml(d.serial)}">Fastboot: ${escapeHtml(d.serial)}</option>`);
+      });
+      select.innerHTML = options.join("");
+      if (previous) select.value = previous;
+    }
+
+    async function runDeviceAction(tool, action) {
+      const serial = getSelectedSerial();
+      setStatusLine(`Führe ${tool} ${action} aus...`);
       const res = await api("device/action", {
         method: "POST",
         body: JSON.stringify({ tool, serial, action }),
       });
-      setStatusLine(((res.stdout || "") + (res.stderr || "")).trim() || "Action sent.");
+      setStatusLine(((res.stdout || "") + (res.stderr || "")).trim() || `${tool} ${action} gesendet.`);
       setTimeout(refreshStatus, 1500);
+    }
+
+    async function refreshFiles() {
+      const data = await api("files");
+      const el = document.getElementById("filesList");
+      if (!data.files || data.files.length === 0) {
+        el.innerHTML = '<div class="empty">Verzeichnis ist leer. Dateien per WinSCP hochladen oder oben per wget herunterladen.</div>';
+        return;
+      }
+      el.innerHTML = `<table>
+        <thead><tr><th>Datei</th><th>Größe</th><th>One-Click Aktion</th><th></th></tr></thead>
+        <tbody>${data.files.map((f, idx) => {
+          const isApk = f.name.toLowerCase().endsWith(".apk");
+          const safeName = escapeHtml(f.name);
+          return `
+            <tr>
+              <td><code>${safeName}</code></td>
+              <td>${f.is_dir ? "DIR" : formatBytes(f.size)}</td>
+              <td>
+                ${f.is_dir ? "" : `
+                  <div class="actions">
+                    <select id="fileAction_${idx}">
+                      <option value="sideload" ${isApk ? "" : "selected"}>ADB Sideload (.zip)</option>
+                      <option value="install" ${isApk ? "selected" : ""}>APK Install (.apk)</option>
+                    </select>
+                    <button onclick="runFileAction('${safeName}', ${idx})">Ausführen</button>
+                  </div>
+                `}
+              </td>
+              <td>
+                ${f.is_dir ? "" : `<button class="danger" onclick="deleteFile('${safeName}')">Löschen</button>`}
+              </td>
+            </tr>`;
+        }).join("")}
+        </tbody></table>`;
+    }
+
+    async function runFileAction(name, idx) {
+      const action = document.getElementById(`fileAction_${idx}`).value;
+      const serial = getSelectedSerial();
+      setStatusLine(`Starte ${action === "sideload" ? "adb sideload" : "adb install -r"} für ${name}...`);
+      const res = await api("files/action", {
+        method: "POST",
+        body: JSON.stringify({ name, action, serial }),
+      });
+      const out = ((res.stdout || "") + (res.stderr || "")).trim();
+      setStatusLine(res.error || out || `${name}: ${action} abgeschlossen (Exit ${res.returncode}).`);
     }
 
     async function downloadFile() {
       const url = document.getElementById("dlUrl").value.trim();
       const filename = document.getElementById("dlName").value.trim();
       if (!url) return;
-      setStatusLine(`Downloading ${url}...`);
+      setStatusLine(`Lade ${url}...`);
       const res = await api("files/download", {
         method: "POST",
         body: JSON.stringify({ url, filename }),
       });
-      setStatusLine(res.error || (res.returncode === 0 ? `Downloaded ${res.filename}` : res.stderr));
+      setStatusLine(res.error || (res.returncode === 0 ? `Heruntergeladen: ${res.filename}` : res.stderr));
       await refreshFiles();
     }
 
@@ -368,8 +419,12 @@
     }
 
     async function loadLogcat() {
-      const res = await api("logcat?lines=150");
-      document.getElementById("logcatOutput").textContent = res.stdout || res.stderr || "No output.";
+      const lines = document.getElementById("logcatLines").value;
+      const serial = getSelectedSerial();
+      const params = new URLSearchParams({ lines });
+      if (serial) params.set("serial", serial);
+      const res = await api(`logcat?${params.toString()}`);
+      document.getElementById("logcatOutput").textContent = res.stdout || res.stderr || "Keine Ausgabe.";
     }
 
     let term = null;
@@ -430,12 +485,12 @@
         }
       };
       termSocket.onclose = () => {
-        term.writeln("\r\n\x1b[33m[Session closed — click Reconnect to start a new shell]\x1b[0m");
+        term.writeln("\r\n\x1b[33m[Session beendet — Reconnect klicken für neue Shell]\x1b[0m");
       };
     }
 
     function toggleFullscreen() {
-      document.getElementById("terminalCard").classList.toggle("fullscreen");
+      document.getElementById("tab-terminal").classList.toggle("fullscreen");
       setTimeout(fitAndNotify, 50);
     }
 

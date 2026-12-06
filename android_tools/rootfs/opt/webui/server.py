@@ -258,6 +258,40 @@ async def handle_files_delete(request: web.Request) -> web.Response:
     return web.json_response({"deleted": name})
 
 
+async def handle_files_action(request: web.Request) -> web.Response:
+    """Run one-click adb sideload or adb install -r on a file in storage_path."""
+    data = await request.json()
+    name = str(data.get("name", "")).strip()
+    action = str(data.get("action", "")).strip()
+    serial = str(data.get("serial", "")).strip()
+
+    if action not in ("sideload", "install"):
+        return web.json_response({"error": "Unsupported file action"}, status=400)
+
+    storage_dir = get_storage_dir(request.app)
+    try:
+        target = safe_storage_child(storage_dir, name)
+    except ValueError as err:
+        return web.json_response({"error": str(err)}, status=400)
+
+    if not target.exists() or target.is_dir():
+        return web.json_response({"error": "File not found"}, status=404)
+
+    args: list[str] = ["adb"]
+    if serial:
+        if not SERIAL_PATTERN.match(serial):
+            return web.json_response({"error": "Invalid device serial"}, status=400)
+        args.extend(["-s", serial])
+
+    if action == "sideload":
+        args.extend(["sideload", str(target)])
+    else:
+        args.extend(["install", "-r", str(target)])
+
+    res = await request.app["run_subprocess"](*args, cwd=storage_dir, timeout=300)
+    return web.json_response({"filename": name, "action": action, **res})
+
+
 async def handle_terminal(request: web.Request) -> web.Response:
     """Execute a shell command inside the storage directory for web terminal access."""
     data = await request.json()
@@ -407,6 +441,7 @@ def create_app(
     app.router.add_get("/api/logcat", handle_logcat)
     app.router.add_get("/api/files", handle_files_list)
     app.router.add_post("/api/files/download", handle_files_download)
+    app.router.add_post("/api/files/action", handle_files_action)
     app.router.add_delete("/api/files", handle_files_delete)
     app.router.add_post("/api/terminal", handle_terminal)
     app.router.add_get("/api/terminal/ws", handle_terminal_ws)

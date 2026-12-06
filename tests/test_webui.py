@@ -55,6 +55,8 @@ class TestAddonManifests(unittest.TestCase):
         self.assertIn("./api/", html)
         self.assertIn("./vendor/xterm.js", html)
         self.assertIn("api/terminal/ws", html)
+        self.assertIn("files/action", html)
+        self.assertNotIn("adb/connect", html)
         self.assertNotIn('"/api/', html)
 
     def test_parse_devices_helpers(self) -> None:
@@ -145,8 +147,29 @@ class TestWebUiEndpoints(unittest.IsolatedAsyncioTestCase):
                     "/api/device/action",
                     json={"tool": "adb", "serial": "SHIELD1", "action": "reboot-bootloader"},
                 )
-                self.assertEqual(good_action.status, 200)
+                self.assertEqual(good_action.status == 200, True)
                 self.assertIn(("adb", "-s", "SHIELD1", "reboot", "bootloader"), calls)
+
+                sideload_res = await client.post(
+                    "/api/files/action",
+                    json={"name": "lineage.zip", "action": "sideload", "serial": "SHIELD1"},
+                )
+                self.assertEqual(sideload_res.status, 200)
+                self.assertIn(("adb", "-s", "SHIELD1", "sideload", str(tmp_path.resolve() / "lineage.zip")), calls)
+
+                (tmp_path / "app.apk").write_bytes(b"apk-data")
+                install_res = await client.post(
+                    "/api/files/action",
+                    json={"name": "app.apk", "action": "install"},
+                )
+                self.assertEqual(install_res.status, 200)
+                self.assertIn(("adb", "install", "-r", str(tmp_path.resolve() / "app.apk")), calls)
+
+                bad_file_action = await client.post(
+                    "/api/files/action",
+                    json={"name": "../etc/passwd", "action": "sideload"},
+                )
+                self.assertEqual(bad_file_action.status, 400)
 
                 del_res = await client.delete("/api/files?name=lineage.zip")
                 self.assertEqual(del_res.status, 200)
