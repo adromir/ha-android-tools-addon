@@ -62,7 +62,7 @@ fi
 
 # Start OpenSSH SFTP daemon only when password or SSH key is configured
 if [[ "${HAS_PASS}" == "true" || "${HAS_KEYS}" == "true" ]]; then
-    cat > /etc/ssh/sshd_config.d/android_tools.conf <<EOF
+    cat > /etc/ssh/sshd_config_android <<EOF
 Port 2222
 ListenAddress 0.0.0.0
 HostKey /data/ssh/ssh_host_ed25519_key
@@ -71,9 +71,11 @@ PermitRootLogin no
 AllowUsers ${SSH_USER}
 PasswordAuthentication $( [[ "${HAS_PASS}" == "true" ]] && echo "yes" || echo "no" )
 PubkeyAuthentication $( [[ "${HAS_KEYS}" == "true" ]] && echo "yes" || echo "no" )
+KbdInteractiveAuthentication no
+UsePAM yes
 Subsystem sftp internal-sftp -d ${STORAGE_PATH}
 EOF
-    /usr/sbin/sshd
+    /usr/sbin/sshd -f /etc/ssh/sshd_config_android
     bashio::log.info "SSH/SFTP daemon started on port 2222 for user '${SSH_USER}' (root: ${STORAGE_PATH})"
 else
     bashio::log.warning "SSH/SFTP daemon disabled: configure ssh_password or ssh_authorized_keys to enable WinSCP access."
