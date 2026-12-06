@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Android &amp; Shield Tools</title>
+  <link rel="stylesheet" href="./vendor/xterm.css" />
+  <script src="./vendor/xterm.js"></script>
+  <script src="./vendor/xterm-addon-fit.js"></script>
   <style>
     :root {
       --bg: #11161d;
@@ -133,6 +136,39 @@
     }
     .empty { color: var(--muted); font-size: 0.88rem; padding: 6px 0; }
     .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .status-line {
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #16202c;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: none;
+    }
+    .status-line.visible { display: block; }
+    #terminalContainer {
+      height: 440px;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      overflow: hidden;
+    }
+    .terminal-card.fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+    }
+    .terminal-card.fullscreen #terminalContainer {
+      flex: 1;
+      height: auto;
+    }
   </style>
 </head>
 <body>
@@ -174,7 +210,7 @@
       <div id="filesList"><div class="empty">Loading...</div></div>
     </div>
 
-    <div class="card">
+    <div class="card wide">
       <h2>
         <span>Logcat</span>
         <button class="secondary" onclick="loadLogcat()">Fetch Last 150 Lines</button>
@@ -182,13 +218,16 @@
       <pre id="logcatOutput">Click "Fetch Last 150 Lines" to read device logs.</pre>
     </div>
 
-    <div class="card">
-      <h2>Web Terminal (cwd: storage path)</h2>
-      <div class="row">
-        <input id="termCmd" placeholder="adb shell getprop ro.product.model" onkeydown="if(event.key==='Enter') runTerminal()" />
-        <button onclick="runTerminal()">Run</button>
-      </div>
-      <pre id="termOutput">Ready.</pre>
+    <div class="card wide terminal-card" id="terminalCard">
+      <h2>
+        <span>Interactive Terminal (bash PTY)</span>
+        <span class="actions">
+          <button class="secondary" onclick="connectTerminal()">Reconnect</button>
+          <button class="secondary" onclick="toggleFullscreen()">Fullscreen</button>
+        </span>
+      </h2>
+      <div id="statusLine" class="status-line"></div>
+      <div id="terminalContainer"></div>
     </div>
   </div>
 
@@ -284,6 +323,12 @@
         </tbody></table>`;
     }
 
+    function setStatusLine(msg) {
+      const el = document.getElementById("statusLine");
+      el.textContent = msg;
+      el.classList.toggle("visible", Boolean(msg));
+    }
+
     async function adbConnect(mode) {
       const target = document.getElementById("adbTarget").value.trim();
       if (!target) return;
@@ -291,7 +336,7 @@
         method: "POST",
         body: JSON.stringify({ target, mode }),
       });
-      document.getElementById("termOutput").textContent = (res.stdout || "") + (res.stderr || "");
+      setStatusLine(((res.stdout || "") + (res.stderr || "")).trim());
       await refreshStatus();
     }
 
@@ -300,7 +345,7 @@
         method: "POST",
         body: JSON.stringify({ tool, serial, action }),
       });
-      document.getElementById("termOutput").textContent = (res.stdout || "") + (res.stderr || "") || "Action sent.";
+      setStatusLine(((res.stdout || "") + (res.stderr || "")).trim() || "Action sent.");
       setTimeout(refreshStatus, 1500);
     }
 
@@ -308,12 +353,12 @@
       const url = document.getElementById("dlUrl").value.trim();
       const filename = document.getElementById("dlName").value.trim();
       if (!url) return;
-      document.getElementById("termOutput").textContent = `Downloading ${url}...`;
+      setStatusLine(`Downloading ${url}...`);
       const res = await api("files/download", {
         method: "POST",
         body: JSON.stringify({ url, filename }),
       });
-      document.getElementById("termOutput").textContent = res.error || (res.returncode === 0 ? `Downloaded ${res.filename}` : res.stderr);
+      setStatusLine(res.error || (res.returncode === 0 ? `Downloaded ${res.filename}` : res.stderr));
       await refreshFiles();
     }
 
@@ -327,17 +372,71 @@
       document.getElementById("logcatOutput").textContent = res.stdout || res.stderr || "No output.";
     }
 
-    async function runTerminal() {
-      const cmd = document.getElementById("termCmd").value.trim();
-      if (!cmd) return;
-      document.getElementById("termOutput").textContent = `$ ${cmd}\nRunning...`;
-      const res = await api("terminal", {
-        method: "POST",
-        body: JSON.stringify({ command: cmd }),
-      });
-      document.getElementById("termOutput").textContent = `$ ${cmd}\n${res.stdout || ""}${res.stderr || ""}`;
-      await refreshStatus();
-      await refreshFiles();
+    let term = null;
+    let fitAddon = null;
+    let termSocket = null;
+
+    function fitAndNotify() {
+      if (!fitAddon || !term) return;
+      fitAddon.fit();
+      if (termSocket && termSocket.readyState === WebSocket.OPEN) {
+        termSocket.send(JSON.stringify({ type: "resize", cols: term.cols, rows: term.rows }));
+      }
+    }
+
+    function connectTerminal() {
+      if (!term) {
+        term = new window.Terminal({
+          cursorBlink: true,
+          fontSize: 13,
+          fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          theme: {
+            background: "#0d1117",
+            foreground: "#e6edf3",
+            cursor: "#3ddc84",
+          },
+        });
+        fitAddon = new window.FitAddon.FitAddon();
+        term.loadAddon(fitAddon);
+        term.open(document.getElementById("terminalContainer"));
+        term.onData((data) => {
+          if (termSocket && termSocket.readyState === WebSocket.OPEN) {
+            termSocket.send(data);
+          }
+        });
+        window.addEventListener("resize", fitAndNotify);
+      }
+
+      if (termSocket && termSocket.readyState <= WebSocket.OPEN) {
+        termSocket.close();
+      }
+
+      const wsProto = window.location.protocol === "https:" ? "wss:" : "ws:";
+      const basePath = window.location.pathname.endsWith("/")
+        ? window.location.pathname
+        : window.location.pathname.replace(/[^/]*$/, "");
+      termSocket = new WebSocket(`${wsProto}//${window.location.host}${basePath}api/terminal/ws`);
+      termSocket.binaryType = "arraybuffer";
+
+      termSocket.onopen = () => {
+        fitAndNotify();
+        term.focus();
+      };
+      termSocket.onmessage = (event) => {
+        if (event.data instanceof ArrayBuffer) {
+          term.write(new Uint8Array(event.data));
+        } else {
+          term.write(event.data);
+        }
+      };
+      termSocket.onclose = () => {
+        term.writeln("\r\n\x1b[33m[Session closed — click Reconnect to start a new shell]\x1b[0m");
+      };
+    }
+
+    function toggleFullscreen() {
+      document.getElementById("terminalCard").classList.toggle("fullscreen");
+      setTimeout(fitAndNotify, 50);
     }
 
     async function refreshAll() {
@@ -345,6 +444,7 @@
     }
 
     refreshAll();
+    connectTerminal();
   </script>
 </body>
 </html>

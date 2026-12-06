@@ -16,7 +16,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
     python3-aiohttp \
     && rm -rf /var/lib/apt/lists/* \
-    && mkdir -p /var/run/sshd /opt/webui
+    && mkdir -p /var/run/sshd /opt/webui/vendor \
+    && curl -fsSL "https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css" -o /opt/webui/vendor/xterm.css \
+    && curl -fsSL "https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js" -o /opt/webui/vendor/xterm.js \
+    && curl -fsSL "https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js" -o /opt/webui/vendor/xterm-addon-fit.js
 
 COPY rootfs/ /
 

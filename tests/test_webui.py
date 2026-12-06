@@ -53,6 +53,8 @@ class TestAddonManifests(unittest.TestCase):
     def test_index_uses_relative_ingress_api_paths(self) -> None:
         html = (ADDON_DIR / "rootfs" / "opt" / "webui" / "index.html").read_text(encoding="utf-8")
         self.assertIn("./api/", html)
+        self.assertIn("./vendor/xterm.js", html)
+        self.assertIn("api/terminal/ws", html)
         self.assertNotIn('"/api/', html)
 
     def test_parse_devices_helpers(self) -> None:
@@ -149,6 +151,24 @@ class TestWebUiEndpoints(unittest.IsolatedAsyncioTestCase):
                 del_res = await client.delete("/api/files?name=lineage.zip")
                 self.assertEqual(del_res.status, 200)
                 self.assertFalse((tmp_path / "lineage.zip").exists())
+
+    @unittest.skipIf(sys.platform == "win32", "PTY WebSocket requires Linux")
+    async def test_terminal_websocket_pty(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            app = webui_server.create_app(storage_path=Path(tmp))
+            async with TestClient(TestServer(app)) as client:
+                async with client.ws_connect("/api/terminal/ws") as ws:
+                    await ws.send_str('{"type":"resize","cols":100,"rows":30}')
+                    await ws.send_str("echo PTY_OK_123\n")
+                    collected = ""
+                    for _ in range(15):
+                        msg = await ws.receive(timeout=2)
+                        if msg.data:
+                            chunk = msg.data.decode("utf-8", errors="replace") if isinstance(msg.data, bytes) else str(msg.data)
+                            collected += chunk
+                            if "PTY_OK_123" in collected:
+                                break
+                    self.assertIn("PTY_OK_123", collected)
 
 
 if __name__ == "__main__":

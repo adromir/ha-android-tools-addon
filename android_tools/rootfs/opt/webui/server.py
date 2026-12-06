@@ -3,13 +3,25 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import re
+import signal
+import struct
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from aiohttp import web
+from aiohttp import WSMsgType, web
+
+try:
+    import fcntl
+    import pty
+    import termios
+except ImportError:  # Windows test environment
+    fcntl = None  # type: ignore[assignment]
+    pty = None  # type: ignore[assignment]
+    termios = None  # type: ignore[assignment]
 
 STORAGE_PATH = Path(os.environ.get("ANDROID_TOOLS_STORAGE", "/share/android"))
 STATIC_DIR = Path(__file__).resolve().parent
@@ -264,6 +276,106 @@ async def handle_terminal(request: web.Request) -> web.Response:
     return web.json_response(res)
 
 
+def _set_pty_size(fd: int, rows: int, cols: int) -> None:
+    """Update kernel PTY window dimensions."""
+    if fcntl is None or termios is None:
+        return
+    rows = max(1, min(500, rows))
+    cols = max(1, min(500, cols))
+    fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", rows, cols, 0, 0))
+
+
+async def handle_terminal_ws(request: web.Request) -> web.WebSocketResponse:
+    """Provide an interactive PTY bash session over WebSocket for xterm.js."""
+    ws = web.WebSocketResponse(heartbeat=30)
+    await ws.prepare(request)
+
+    if pty is None or fcntl is None or termios is None:
+        await ws.send_str("Interactive PTY terminal is only supported on Linux.\r\n")
+        await ws.close()
+        return ws
+
+    storage_dir = get_storage_dir(request.app)
+    master_fd, slave_fd = pty.openpty()
+    _set_pty_size(master_fd, 24, 80)
+
+    def _setup_slave() -> None:
+        os.setsid()
+        fcntl.ioctl(slave_fd, termios.TIOCSCTTY, 0)
+
+    env = os.environ.copy()
+    env["TERM"] = "xterm-256color"
+    env["COLORTERM"] = "truecolor"
+
+    proc = await asyncio.create_subprocess_exec(
+        "/bin/bash",
+        "-l",
+        cwd=str(storage_dir),
+        env=env,
+        stdin=slave_fd,
+        stdout=slave_fd,
+        stderr=slave_fd,
+        preexec_fn=_setup_slave,
+        close_fds=True,
+    )
+    os.close(slave_fd)
+    os.set_blocking(master_fd, False)
+
+    loop = asyncio.get_running_loop()
+
+    def _on_pty_output() -> None:
+        try:
+            data = os.read(master_fd, 4096)
+        except OSError:
+            data = b""
+        if not data:
+            loop.remove_reader(master_fd)
+            asyncio.create_task(ws.close())
+            return
+        asyncio.create_task(ws.send_bytes(data))
+
+    loop.add_reader(master_fd, _on_pty_output)
+
+    try:
+        async for msg in ws:
+            if msg.type == WSMsgType.TEXT:
+                text = msg.data
+                if text.startswith("{"):
+                    try:
+                        payload = json.loads(text)
+                        if payload.get("type") == "resize":
+                            _set_pty_size(
+                                master_fd,
+                                int(payload.get("rows", 24)),
+                                int(payload.get("cols", 80)),
+                            )
+                            continue
+                    except (ValueError, TypeError):
+                        pass
+                os.write(master_fd, text.encode("utf-8"))
+            elif msg.type == WSMsgType.BINARY:
+                os.write(master_fd, msg.data)
+            elif msg.type in (WSMsgType.ERROR, WSMsgType.CLOSE):
+                break
+    finally:
+        loop.remove_reader(master_fd)
+        try:
+            os.close(master_fd)
+        except OSError:
+            pass
+        if proc.returncode is None:
+            try:
+                os.killpg(proc.pid, signal.SIGHUP)
+            except ProcessLookupError:
+                pass
+            proc.terminate()
+            try:
+                await asyncio.wait_for(proc.wait(), timeout=2)
+            except asyncio.TimeoutError:
+                proc.kill()
+    return ws
+
+
 @web.middleware
 async def normalize_ingress_path(request: web.Request, handler: Any) -> web.StreamResponse:
     """Collapse duplicate slashes (e.g. // from Ingress) before routing."""
@@ -286,6 +398,9 @@ def create_app(
 
     app.router.add_get("/", handle_index)
     app.router.add_get("/index.html", handle_index)
+    vendor_dir = STATIC_DIR / "vendor"
+    if vendor_dir.is_dir():
+        app.router.add_static("/vendor", vendor_dir)
     app.router.add_get("/api/status", handle_status)
     app.router.add_post("/api/adb/connect", handle_adb_connect)
     app.router.add_post("/api/device/action", handle_device_action)
@@ -294,6 +409,7 @@ def create_app(
     app.router.add_post("/api/files/download", handle_files_download)
     app.router.add_delete("/api/files", handle_files_delete)
     app.router.add_post("/api/terminal", handle_terminal)
+    app.router.add_get("/api/terminal/ws", handle_terminal_ws)
     return app
 
 
